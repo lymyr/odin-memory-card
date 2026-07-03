@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import Card from "./Card.jsx"
 
-// const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 'Sanji', 'Nami', 'Robin', 'Franky', 'Brook', 'Lebron James']
-const Characters = ['Luffy', 'Lebron James'];
+const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 'Sanji', 'Nami', 'Robin', 'Franky', 'Brook', 'Lebron James']
 const queries = Characters.map((char) => {
         const cleaned = char.split(' ').join('+')
         const s = char !== 'Lebron James' ? `One+Piece+${cleaned}` : cleaned
@@ -18,7 +17,7 @@ async function getGifData() {
             parallelFetch.map((res) => 
                 res.status == "fulfilled" && res.value.ok ? res.value.json() : Promise.resolve("")))
         const srcList = parallelExtract.map((payload) => {
-            if (payload.value.data) return payload.value.data.images.original_still.url
+            if (payload.value.data) return payload.value.data.images.original.url
             else return payload.value
         })
 
@@ -36,10 +35,22 @@ async function getGifData() {
 
 let hasFetched = false;
 
-export default function CardContainer() {
+export default function CardContainer({
+    clickedList, 
+    setClickedList,
+    bestScore,
+    setBestScore
+}) {
     const [gifData, setGifData] = useState(null)
 
-    function shuffleCards() {
+    function handleCardClick(name) {
+        if (clickedList.includes(name)) {
+            if (bestScore < clickedList.length) setBestScore(clickedList.length)
+            setClickedList([])
+        }
+        else {
+            setClickedList([...clickedList, name])
+        }
         setGifData([...gifData].sort(() => Math.random() < 0.5))
     }
     useEffect(() => {
@@ -55,7 +66,11 @@ export default function CardContainer() {
         <div className="card-container">
             {
                 gifData != null ? gifData.map((data) => {
-                    return <Card src={data.src} name={data.name} shuffleCards={shuffleCards} key={data.name}></Card>
+                    return <Card 
+                    src={data.src} 
+                    name={data.name} 
+                    handleCardClick={handleCardClick}
+                    key={data.name}></Card>
                 }) : <h1>FAH</h1>
             }
         </div>

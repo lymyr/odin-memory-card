@@ -4,13 +4,18 @@ import CardContainer from "./Components/CardContainer.jsx";
 
 export default function App() {
   
-  const [score, setScore] = useState(0);
+  const [clickedList, setClickedList] = useState([])
   const [bestScore, setBestScore] = useState(0);
   return (
     <>
-    <Header score={score} bestScore={bestScore}></Header>
+    <Header clickedList={clickedList} bestScore={bestScore}></Header>
     <main>
-      <CardContainer></CardContainer>
+      <CardContainer 
+        clickedList={clickedList} 
+        setClickedList={setClickedList}
+        bestScore={bestScore}
+        setBestScore={setBestScore}
+      ></CardContainer>
     </main>
     </>
   );

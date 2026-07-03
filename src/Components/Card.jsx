@@ -1,7 +1,11 @@
-export default function Card({src="", name, shuffleCards}) {
+export default function Card({
+    src="", 
+    name, 
+    handleCardClick
+}) {
     return (
         <>
-        <div className="card" onClick={shuffleCards}>
+        <div className="card" onClick={() => handleCardClick(name)}>
             <div>
                 {src == "" ? <p>{`Error fetching "${name}" from GIPHY`}</p> : <img src={src}></img>}
             </div>
