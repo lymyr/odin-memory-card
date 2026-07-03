@@ -4,12 +4,14 @@
     --main-color-transparent: rgba(221, 186, 121, 0.75);
     --main-text-color: rgb(48, 45, 31);
     --box-shd-value: 0px 2px 4px rgb(50, 50, 50);
+
+    --content-block-space: 32px;
 }
 
 #root {
     display:flex;
     flex-direction: column;
-    gap: 32px;
+    gap: var(--content-block-space);
 }
 
 body::before {
@@ -49,6 +51,7 @@ header > p {
 
 main {
     padding-inline:var(--inline-space);
+    padding-bottom: var(--content-block-space);
 }
 .card-container {
     display:flex;
@@ -103,4 +106,40 @@ main {
     font-weight: 800;
     letter-spacing: 1.5px;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+@media screen and (max-width: 1320px) {
+    :root {
+        --content-block-space: 20px;
+    }
+    .card-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        height: auto;
+        width: auto;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    :root {
+        --inline-space: 8px;
+    }
+    header > p {
+        font-size:1rem;
+    }
+    header div > p {
+        font-size:0.75rem
+    }
+    .card-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card > p {
+        font-size: 1rem;
+    }
 }
