@@ -46,10 +46,9 @@ export default function CardContainer() {
         if (!hasFetched) {
             console.log("Fetching Data")
             getGifData().then((res) => setGifData(res))
-            hasFetched = true
             console.log("Data Fetched")
         }
-        return
+        return () => hasFetched = true
     }, [])
 
     return (
