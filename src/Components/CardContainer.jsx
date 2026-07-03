@@ -3,10 +3,11 @@ import Card from "./Card.jsx"
 
 const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 
                     'Sanji', 'Nami', 'Robin', 'Franky', 
-                    'Brook', 'Loki', 'Higuma', 'Lebron James']
+                    'Brook', 'Loki', 'Satoru Gojo', 'Lebron James']
 const queries = Characters.map((char) => {
         const cleaned = char.split(' ').join('+')
-        const s = char !== 'Lebron James' ? `One+Piece+${cleaned}` : cleaned
+        let s = cleaned;
+        if (char != 'Lebron James' || char != 'Satoru Gojo') s = `One+Piece+${cleaned}`
         // still focusing on frontend concepts. ik exposing api key is insecure.
         return `https://api.giphy.com/v1/gifs/translate?api_key=k0rSzliAAGAOAMG4PfE3CvyafMuyqhZr&s=${s}`
     })
