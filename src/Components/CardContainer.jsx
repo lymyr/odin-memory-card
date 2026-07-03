@@ -19,23 +19,18 @@ async function getGifData() {
                 res.status == "fulfilled" && res.value.ok ? res.value.json() : Promise.resolve("")))
         const srcList = parallelExtract.map((payload) => {
             if (payload.value.data) return payload.value.data.images.original_still.url
-            else return payload
+            else return payload.value
         })
 
         for (const [i, source] of srcList.entries()) {
             results.push({
                 src: source,
-                name: Characters[i].name
+                name: Characters[i]
             })
-            if (source == "")
-                throw new Error("Response not ok :(")
         }
     } catch(e) {
-        console.log("Something went wrong: " + e)
-    } finally {
-        
+        console.error("Something went wrong: " + e)
     }
-    console.log(results)
     return results
 }
 
@@ -45,21 +40,22 @@ export default function CardContainer() {
     const [gifData, setGifData] = useState(null)
 
     function shuffleCards() {
-        setGifData([...gifData].sort(() => Math.random < 0.5))
+        setGifData([...gifData].sort(() => Math.random() < 0.5))
     }
     useEffect(() => {
         if (!hasFetched) {
             console.log("Fetching Data")
-            setGifData(getGifData()) 
+            getGifData().then((res) => setGifData(res))
             hasFetched = true
             console.log("Data Fetched")
         }
+        return
     }, [])
-    console.log(`gifData: ${gifData}`)
+
     return (
         <div className="card-container">
             {
-                gifData ? gifData.map((data) => {
+                gifData != null ? gifData.map((data) => {
                     return <Card src={data.src} name={data.name} shuffleCards={shuffleCards} key={data.name}></Card>
                 }) : <h1>FAH</h1>
             }
