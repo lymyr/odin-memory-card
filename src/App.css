@@ -1,0 +1,53 @@
+:root {
+    --inline-space: 24px;
+}
+
+#root {
+    display:flex;
+    flex-direction: column;
+    gap: 32px;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px var(--inline-space);
+}
+
+header > p {
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.card-container {
+    margin-inline: var(--inline-space);
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-rows: 400px;
+    gap:1rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid black;
+    min-height: 0;
+    height:320px;
+}
+
+.card > div {
+    display:flex;
+    flex-grow: 1;
+    min-height: 0;
+    min-width: 0;
+    background-color: red;
+    width: 100%;
+}
+
+.card > div > p,
+.card img {
+    width: 100%;
+    object-fit: cover;
+}
