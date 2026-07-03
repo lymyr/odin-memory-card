@@ -3,8 +3,8 @@ export default function Header({clickedList, bestScore}) {
         <header>
             <p>Odin Memory Game</p>
             <div>
-                <p>Score: {clickedList.length}</p>
-                <p>Best Score: {bestScore}</p>
+                <p><b>Score:</b> {clickedList.length}</p>
+                <p><b>Best Score:</b> {bestScore}</p>
             </div>
         </header>
     )

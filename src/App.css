@@ -1,5 +1,9 @@
 :root {
     --inline-space: 24px;
+    --main-color: rgb(187, 153, 91);
+    --main-color-transparent: rgba(221, 186, 121, 0.75);
+    --main-text-color: rgb(48, 45, 31);
+    --box-shd-value: 0px 2px 4px rgb(50, 50, 50);
 }
 
 #root {
@@ -7,34 +11,73 @@
     flex-direction: column;
     gap: 32px;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    
+    background-image: url("./assets/OnePieceLA.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    filter: blur(12px) brightness(40%);
+    
+    transform: scale(1.1); 
+}
 header {
+    position: sticky;
+    top:0;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 8px var(--inline-space);
+    background-color: var(--main-color);
+    color: var(--main-text-color);
+    box-shadow: var(--box-shd-value);
+    z-index: 1;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 header > p {
     font-size: 1.7rem;
-    font-weight: 600;
-    letter-spacing: -0.5px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
+main {
+    padding-inline:var(--inline-space);
+}
 .card-container {
-    margin-inline: var(--inline-space);
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    grid-template-rows: 400px;
-    gap:1rem;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap:24px;
 }
 
 .card {
+    --radius-value: 12px;
+    --space-from-border: 2px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: 2px solid black;
-    min-height: 0;
-    height:320px;
+    padding: var(--space-from-border);
+    border-radius: var(--radius-value);
+    height:400px;
+    width: 300px;
+    background-color: var(--main-color);
+    background-color: var(--main-color-transparent);
+    color: var(--main-text-color);
+    box-shadow: var(--box-shd-value);
+
+    transition: transform 200ms ease-out;
+}
+
+.card:hover {
+    cursor: pointer;
+    transform: scale(1.02);
 }
 
 .card > div {
@@ -42,12 +85,22 @@ header > p {
     flex-grow: 1;
     min-height: 0;
     min-width: 0;
-    background-color: red;
     width: 100%;
+    border-radius: calc(var(--radius-value) - var(--space-from-border));
 }
 
 .card > div > p,
 .card img {
     width: 100%;
     object-fit: cover;
+    border-top-left-radius: calc(var(--radius-value) - var(--space-from-border));
+    border-top-right-radius: calc(var(--radius-value) - var(--space-from-border));
+}
+
+.card > p {
+    padding: 0.3rem 4px;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
 }
