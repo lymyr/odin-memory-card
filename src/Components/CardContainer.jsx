@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import Card from "./Card.jsx"
 
-const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 'Sanji', 'Nami', 'Robin', 'Franky', 'Brook', 'Lebron James']
+const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 
+                    'Sanji', 'Nami', 'Robin', 'Franky', 
+                    'Brook', 'Loki', 'Higuma', 'Lebron James']
 const queries = Characters.map((char) => {
         const cleaned = char.split(' ').join('+')
         const s = char !== 'Lebron James' ? `One+Piece+${cleaned}` : cleaned
