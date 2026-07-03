@@ -100,6 +100,21 @@ main {
     border-top-right-radius: calc(var(--radius-value) - var(--space-from-border));
 }
 
+.card > div {
+    position: relative;
+}
+.card > div::after {
+    content:"";
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width:30%;
+    height:100%;
+    background-image: url("./assets/Poweredby_100px-Black_VertText.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
 .card > p {
     padding: 0.3rem 4px;
     font-size: 1.7rem;
