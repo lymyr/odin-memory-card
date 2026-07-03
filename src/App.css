@@ -68,7 +68,6 @@ main {
     border-radius: 2px;
     height:400px;
     width: 300px;
-    background-color: var(--main-color);
     background-color: var(--main-color-transparent);
     color: var(--main-text-color);
     box-shadow: var(--box-shd-value);
@@ -82,6 +81,7 @@ main {
 }
 
 .img-wrapper {
+    position: relative;
     display:flex;
     flex-grow: 1;
     min-height: 0;
@@ -89,16 +89,13 @@ main {
     width: 100%;
 }
 
-.card > .img-wrapper > p,
+.card > .img-wrapper p,
 .card img {
     width: 100%;
     object-fit: cover;
 }
 
-.img-wrapper {
-    position: relative;
-}
-.img-wrapper::after {
+.img-wrapper:has(img)::after {
     content:"";
     position: absolute;
     right: 6px;
@@ -108,6 +105,19 @@ main {
     background-image: url("./assets/Poweredby_100px-Black_VertText.png");
     background-repeat: no-repeat;
     background-size: contain;
+}
+
+.img-wrapper:has(p) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background-color: rgb(236, 236, 236);
+}
+
+.img-wrapper p {
+    text-align: center;
+    text-wrap: wrap !important;
 }
 
 .card p {
