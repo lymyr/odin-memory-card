@@ -36,8 +36,8 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 8px var(--inline-space);
-    background-color: var(--main-color);
-    color: var(--main-text-color);
+    background-color: rgb(130, 71, 71);
+    color: rgb(228, 202, 202);
     box-shadow: var(--box-shd-value);
     z-index: 1;
     font-family: Arial, Helvetica, sans-serif;
@@ -52,7 +52,22 @@ header > p {
 main {
     padding-inline:var(--inline-space);
     padding-bottom: var(--content-block-space);
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--content-block-space);
 }
+
+main > p:first-child {
+    padding:12px 24px;
+    background-color: var(--main-color);
+    color: var(--main-text-color);
+    box-shadow: var(--box-shd-value);
+    font-size:1.2rem;
+    text-align: center;
+    border-radius: 4px;
+}
+
 .card-container {
     display:flex;
     flex-wrap: wrap;

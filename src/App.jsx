@@ -11,6 +11,7 @@ export default function App() {
     <>
     <Header clickedList={clickedList} bestScore={bestScore}></Header>
     <main>
+      <p className="instructions">Don't click the same card twice!</p>
       <CardContainer 
         clickedList={clickedList} 
         setClickedList={setClickedList}
