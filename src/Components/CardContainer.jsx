@@ -14,23 +14,28 @@ const queries = Characters.map((char) => {
     })
 
 async function getGifData() {
-    const results = []
+    let results = []
     try {
         const parallelFetch = await Promise.allSettled(queries.map((query) => fetch(query)))
-        const parallelExtract = await Promise.allSettled(
-            parallelFetch.map((res) => 
-                res.status == "fulfilled" && res.value.ok ? res.value.json() : Promise.resolve("")))
-        const srcList = parallelExtract.map((payload) => {
-            if (payload.value.data) return payload.value.data.images.original.url
-            else return payload.value
-        })
-
-        for (const [i, source] of srcList.entries()) {
-            results.push({
-                src: source,
-                name: Characters[i]
+        const parallelExtract = await Promise.all(
+            parallelFetch.map(async (res, i) => {
+                let obj = {name: Characters[i]}
+                if (res.status == "fulfilled" && res.value.ok) {
+                    const payload = await res.value.json()
+                    return {
+                        ...obj,
+                        src: payload.data.images.original.url
+                    }
+                }
+                else 
+                    return {
+                        ...obj,
+                        src: "",
+                        status: res.value.status
+                    }
             })
-        }
+        )
+        results = parallelExtract
     } catch(e) {
         console.error("Something went wrong: " + e)
     }
@@ -73,10 +78,12 @@ export default function CardContainer({
                     <div className="card-container">
                         {gifData.map((data) => {
                             return <Card 
-                            src={data.src} 
-                            name={data.name} 
-                            handleCardClick={handleCardClick}
-                            key={data.name}></Card>
+                                src={data.src} 
+                                name={data.name} 
+                                handleCardClick={handleCardClick}
+                                status={data.status ? data.status : ""}
+                                key={data.name}>
+                            </Card>
                         }) }
                     </div>
                 : 

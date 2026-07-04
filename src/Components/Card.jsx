@@ -1,6 +1,7 @@
 export default function Card({
     src="", 
     name, 
+    status,
     handleCardClick
 }) {
     return (
@@ -8,7 +9,7 @@ export default function Card({
         <div className="card" onClick={() => handleCardClick(name)}>
             <p>WANTED</p>
             <div className="img-wrapper">
-                {src == "" ? <p>{`Error fetching "${name}" from GIPHY`}</p> : <img src={src}></img>}
+                {src == "" ? <p>{`Error ${status != "" ? status + ":" : ""} unable to fetch "${name}" from GIPHY`}</p> : <img src={src}></img>}
             </div>
             <p>DEAD OR ALIVE</p>
             <p>{name}</p>
