@@ -37,6 +37,7 @@ header {
     align-items: center;
     padding: 8px var(--inline-space);
     background-color: rgb(130, 71, 71);
+    background: linear-gradient(20deg,rgba(130, 71, 71, 1) 0%, rgba(150, 56, 56, 1) 100%);
     color: rgb(228, 202, 202);
     box-shadow: var(--box-shd-value);
     z-index: 1;
