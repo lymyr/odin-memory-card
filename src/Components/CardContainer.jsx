@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Card from "./Card.jsx"
+import Loading from "./Loading.jsx";
 
 const Characters = ['Luffy', 'Usopp', 'Chopper', 'Zoro', 
                     'Sanji', 'Nami', 'Robin', 'Franky', 
@@ -66,16 +67,21 @@ export default function CardContainer({
     }, [])
 
     return (
-        <div className="card-container">
+        <>
             {
-                gifData != null ? gifData.map((data) => {
-                    return <Card 
-                    src={data.src} 
-                    name={data.name} 
-                    handleCardClick={handleCardClick}
-                    key={data.name}></Card>
-                }) : <h1>FAH</h1>
+                gifData != null ? 
+                    <div className="card-container">
+                        {gifData.map((data) => {
+                            return <Card 
+                            src={data.src} 
+                            name={data.name} 
+                            handleCardClick={handleCardClick}
+                            key={data.name}></Card>
+                        }) }
+                    </div>
+                : 
+                    <Loading></Loading>
             }
-        </div>
+        </>
     )
 }

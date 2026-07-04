@@ -69,6 +69,14 @@ main > p:first-child {
     border-radius: 4px;
 }
 
+.loading {
+    font-size: 5rem;
+    font-weight: 800;
+    text-shadow: 1px 1px 2px black;
+    color: white;
+    letter-spacing: 8px;
+}
+
 .card-container {
     display:flex;
     flex-wrap: wrap;
