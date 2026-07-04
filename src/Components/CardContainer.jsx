@@ -59,7 +59,7 @@ export default function CardContainer({
     useEffect(() => {
         if (!hasFetched) {
             console.log("Fetching Data")
-            getGifData().then((res) => setGifData(res))
+            getGifData().then((res) => setGifData(res.sort(() => Math.random() < 0.5)))
             console.log("Data Fetched")
         }
         return () => hasFetched = true
