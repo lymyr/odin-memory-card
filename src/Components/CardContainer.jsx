@@ -13,6 +13,15 @@ const queries = Characters.map((char) => {
         return `https://api.giphy.com/v1/gifs/translate?api_key=k0rSzliAAGAOAMG4PfE3CvyafMuyqhZr&s=${s}`
     })
 
+// Fisher-Yates Sorting Algorithm
+function shuffleCards(arr) {
+    for (let i = arr.length - 1; i > 0; i--) { 
+        const j = Math.floor(Math.random() * (i + 1)); 
+        [arr[i], arr[j]] = [arr[j], arr[i]]; 
+    } 
+    return arr
+}
+
 async function getGifData() {
     let results = []
     try {
@@ -60,12 +69,13 @@ export default function CardContainer({
         else {
             setClickedList([...clickedList, name])
         }
-        setGifData([...gifData].sort(() => Math.random() < 0.5))
+        setGifData(shuffleCards([...gifData]))
     }
+
     useEffect(() => {
         if (!hasFetched) {
             console.log("Fetching Data")
-            getGifData().then((res) => setGifData(res.sort(() => Math.random() < 0.5)))
+            getGifData().then((res) => setGifData(shuffleCards(res)))
             console.log("Data Fetched")
         }
         return () => hasFetched = true
